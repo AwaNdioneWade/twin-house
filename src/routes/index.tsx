@@ -109,9 +109,12 @@ function Index() {
           </div>
         </div>
         <div className="projects-grid home-projects">
-          {projects.slice(0, 6).map((p) => (
-            <ProjectCard key={p.id} project={p} showDescription />
-          ))}
+          {[...projects]
+            .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+            .slice(0, 6)
+            .map((p) => (
+              <ProjectCard key={p.id} project={p} showDescription />
+            ))}
         </div>
         <div className="section-cta-row">
           <Button asChild size="lg">
@@ -237,7 +240,7 @@ function Index() {
             { s: services[2], note: "Identité sur supports — concept de démonstration", cta: "Concevoir mon logo" },
             { s: services[3], note: "Affiche en situation — concept de démonstration", cta: "Créer mon affiche" },
             { s: services[4], note: "Aperçu web — concept de démonstration", cta: "Créer ma boutique en ligne" },
-          ].map(({ s, note, cta }) => (
+          ].flatMap(({ s, note, cta }) => s ? [{ s, note, cta }] : []).map(({ s, note, cta }) => (
             <article key={s.slug} className="showcase-card">
               <Link to="/services/$service" params={{ service: s.slug }} className="showcase-media">
                 <img src={s.image} alt={`${s.title} — ${note}`} loading="lazy" />

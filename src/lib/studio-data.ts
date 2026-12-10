@@ -12,6 +12,36 @@ const branding = {
   url: "https://id-preview--3da517ab-58a7-4782-9935-b809efa392e7.lovable.app/__l5e/assets-v1/75fc97b6-a6d9-483d-8e03-cebd4e6a63c2/branding.jpg",
 };
 const studio = studioImage;
+
+// Réalisations (assets locaux)
+import afficheOuli1 from "@/assets/realisations/affiche_ouli_pizza.PNG?url";
+import afficheOuli2 from "@/assets/realisations/affiche_ouli_pizza_2.PNG?url";
+import afficheOuli3 from "@/assets/realisations/affiche_ouli_pizza_3.PNG?url";
+import afficheOuli4 from "@/assets/realisations/affiche_ouli_pizza_4.PNG?url";
+import logoOuli from "@/assets/realisations/logo_ouli_pizza.PNG?url";
+import logoRena from "@/assets/realisations/logo-RENA.png?url";
+import logoRenaDoree from "@/assets/realisations/logorena-doree.png?url";
+import logoLema from "@/assets/realisations/logo-lema-hair.png?url";
+import logoMbaag from "@/assets/realisations/logo-boutique-mbaag.png?url";
+import logoEdu from "@/assets/realisations/logo-edu-school.png?url";
+import logoNdeya from "@/assets/realisations/logo-ndeya-traiteur.png?url";
+import carteVisite from "@/assets/realisations/carte_visite.png?url";
+import carteVisite2Recto from "@/assets/realisations/carte-visiste2-recto.png?url";
+import carteVisite2Verso from "@/assets/realisations/carte-visiste2-verso.png?url";
+import etiquetteLema from "@/assets/realisations/etiquette-lema-hair.png?url";
+import cadeauAnniv from "@/assets/realisations/cadeau_numérique_joyeux_anniversaire_mon_amour.mp4?url";
+import carnetScolaire from "@/assets/realisations/carnet_scolaire.MOV?url";
+import invitationMariage1 from "@/assets/realisations/Invitation-mariage_papa_maman_partie1.mp4?url";
+import invitationMariage2 from "@/assets/realisations/Invitation-mariage_papa_maman_partie2.mp4?url";
+import maisonMereMenage from "@/assets/realisations/maison_mere_menage.mp4?url";
+import carteRemerciement from "@/assets/realisations/CarteDeRemerciement _maman.pdf?url";
+import visuelMariage from "@/assets/realisations/Visuel_mariage_maman.pdf?url";
+
+export type ProjectMedia =
+  | { kind: "image"; src: string; alt: string }
+  | { kind: "video"; src: string; alt: string; poster?: string }
+  | { kind: "pdf"; src: string; alt: string; label?: string };
+
 export const services = [
   {
     slug: "invitations",
@@ -165,105 +195,289 @@ export const services = [
       "Nous transformons vos contenus en documents et créations numériques clairs, convaincants et agréables à parcourir.",
     image: album.url,
     items: [
-      "Contenus visuels",
-      "Supports digitaux",
+      "CV professionnels et modernes",
+      "Lettres de motivation et dossiers",
       "Présentations professionnelles",
       "Magazines numériques",
       "Brochures PDF interactives",
       "Catalogues numériques",
-      "Rapports mis en page",
+      "Rapports et documents mis en page",
+      "Carnets et supports imprimables",
       "Templates de communication",
     ],
   },
 ];
+
 export const categories = [
   "Tout voir",
   "Invitations numériques",
-  "Albums numériques",
   "Logos et branding",
   "Affiches et graphisme",
-  "Sites web",
-  "E-commerce",
+  "Supports imprimés",
+  "Édition & documents",
 ];
 
 export const projects = [
   {
-    id: "un-jour-unique",
-    title: "Un jour unique",
+    id: "invitation-mariage-video",
+    featured: true,
+    title: "Invitation de mariage",
     category: "Invitations numériques",
     image: wedding.url,
+    cover: {
+      kind: "video" as const,
+      src: invitationMariage1,
+      alt: "Invitation de mariage animée (partie 1)",
+    },
     description:
-      "Un concept d'invitation de mariage numérique, pensé comme le premier chapitre d'une belle histoire.",
-    demo: true,
+      "Invitation de mariage numérique en vidéo, pensée pour annoncer le jour J avec élégance et émotion.",
+    demo: false,
     details: [
-      "Direction artistique florale",
-      "Invitation numérique personnalisée",
-      "Site de mariage et confirmation de présence",
+      "Invitation vidéo personnalisée (2 parties)",
+      "Direction artistique et mise en scène du message",
+      "Format prêt à partager sur mobile et WhatsApp",
+    ],
+    media: [
+      { kind: "video" as const, src: invitationMariage1, alt: "Invitation de mariage — partie 1" },
+      { kind: "video" as const, src: invitationMariage2, alt: "Invitation de mariage — partie 2" },
     ],
   },
   {
-    id: "instants-precieux",
-    title: "Instants précieux",
-    category: "Albums numériques",
+    id: "carte-remerciement-mariage",
+    featured: true,
+    title: "Carte de remerciement",
+    category: "Invitations numériques",
+    image: wedding.url,
+    cover: {
+      kind: "pdf" as const,
+      src: carteRemerciement,
+      alt: "Carte de remerciement mariage",
+      label: "Ouvrir la carte (PDF)",
+    },
+    description:
+      "Carte de remerciement sobre et chaleureuse, pour prolonger l'émotion après la célébration.",
+    demo: false,
+    details: [
+      "Mise en page élégante",
+      "Message personnalisé",
+      "Prête pour impression ou partage numérique",
+    ],
+    media: [
+      {
+        kind: "pdf" as const,
+        src: carteRemerciement,
+        alt: "Carte de remerciement",
+        label: "Voir la carte de remerciement (PDF)",
+      },
+      {
+        kind: "pdf" as const,
+        src: visuelMariage,
+        alt: "Visuel mariage",
+        label: "Voir le visuel mariage (PDF)",
+      },
+    ],
+  },
+  {
+    id: "cadeau-anniversaire-video",
+    title: "Cadeau d'anniversaire numérique",
+    category: "Invitations numériques",
     image: album.url,
+    cover: {
+      kind: "video" as const,
+      src: cadeauAnniv,
+      alt: "Cadeau numérique joyeux anniversaire",
+    },
     description:
-      "Un concept d'album digital qui donne toute leur place aux émotions et aux souvenirs.",
-    demo: true,
+      "Une attention vidéo personnalisée pour souhaiter un joyeux anniversaire de façon mémorable.",
+    demo: false,
     details: [
-      "Sélection et mise en page des photos",
-      "Galerie numérique",
-      "Univers graphique du mariage",
+      "Montage vidéo personnalisé",
+      "Message émotionnel sur-mesure",
+      "Format facile à partager",
+    ],
+    media: [
+      { kind: "video" as const, src: cadeauAnniv, alt: "Cadeau numérique joyeux anniversaire" },
     ],
   },
   {
-    id: "empreinte",
-    title: "Une empreinte singulière",
+    id: "identite-ouli-pizza",
+    title: "Ouli Pizza",
     category: "Logos et branding",
-    image: branding.url,
+    image: logoOuli,
+    cover: { kind: "image" as const, src: logoOuli, alt: "Logo Ouli Pizza" },
     description:
-      "Une exploration d'identité visuelle mêlant sobriété, caractère et finesse.",
-    demo: true,
+      "Identité gourmande et colorée pour une marque food : un logo reconnaissable et des visuels qui donnent envie.",
+    demo: false,
     details: [
-      "Recherche de logo et symbole",
-      "Palette et typographies",
-      "Cartes et supports de marque",
+      "Création du logo",
+      "Univers visuel appétissant",
+      "Déclinaisons pour la communication",
+    ],
+    media: [
+      { kind: "image" as const, src: logoOuli, alt: "Logo Ouli Pizza" },
+      { kind: "image" as const, src: afficheOuli1, alt: "Affiche Ouli Pizza 1" },
+      { kind: "image" as const, src: afficheOuli2, alt: "Affiche Ouli Pizza 2" },
+      { kind: "image" as const, src: afficheOuli3, alt: "Affiche Ouli Pizza 3" },
+      { kind: "image" as const, src: afficheOuli4, alt: "Affiche Ouli Pizza 4" },
     ],
   },
   {
-    id: "celebration",
-    title: "L'art de célébrer",
+    id: "identite-rena",
+    title: "RENA",
+    category: "Logos et branding",
+    image: logoRena,
+    cover: { kind: "image" as const, src: logoRena, alt: "Logo RENA" },
+    description: "Logo et variation dorée pour une identité sobre, élégante et polyvalente.",
+    demo: false,
+    details: ["Création du logo", "Déclinaison dorée", "Usage multi-supports"],
+    media: [
+      { kind: "image" as const, src: logoRena, alt: "Logo RENA" },
+      { kind: "image" as const, src: logoRenaDoree, alt: "Logo RENA déclinaison dorée" },
+    ],
+  },
+  {
+    id: "identite-lema-hair",
+    title: "Lema Hair",
+    category: "Logos et branding",
+    image: logoLema,
+    cover: { kind: "image" as const, src: logoLema, alt: "Logo Lema Hair" },
+    description:
+      "Identité de marque beauté avec son logo et une étiquette produit, pour une image soignée jusqu'au détail.",
+    demo: false,
+    details: ["Logo de marque", "Étiquette produit", "Univers beauté cohérent"],
+    media: [
+      { kind: "image" as const, src: logoLema, alt: "Logo Lema Hair" },
+      { kind: "image" as const, src: etiquetteLema, alt: "Étiquette Lema Hair" },
+    ],
+  },
+  {
+    id: "etiquette-lema-hair",
+    title: "Étiquette Lema Hair",
+    category: "Supports imprimés",
+    image: etiquetteLema,
+    cover: { kind: "image" as const, src: etiquetteLema, alt: "Étiquette Lema Hair" },
+    description:
+      "Étiquette produit soignée pour la marque Lema Hair, pensée pour valoriser le produit et renforcer l'identité visuelle.",
+    demo: false,
+    featured: true,
+    details: ["Design d'étiquette produit", "Cohérence avec l'identité de marque", "Prête pour impression"],
+    media: [{ kind: "image" as const, src: etiquetteLema, alt: "Étiquette Lema Hair" }],
+  },
+  {
+    id: "identite-boutique-mbaag",
+    title: "Boutique Mbaag",
+    category: "Logos et branding",
+    image: logoMbaag,
+    cover: { kind: "image" as const, src: logoMbaag, alt: "Logo Boutique Mbaag" },
+    description:
+      "Logo pour une boutique, conçu pour être clair, mémorable et facile à décliner sur les supports du quotidien.",
+    demo: false,
+    details: ["Création du logo", "Style adapté au commerce", "Prêt pour enseigne et réseaux"],
+    media: [{ kind: "image" as const, src: logoMbaag, alt: "Logo Boutique Mbaag" }],
+  },
+  {
+    id: "identite-ndeya-traiteur",
+    featured: true,
+    title: "Ndeya Traiteur",
+    category: "Logos et branding",
+    image: logoNdeya,
+    cover: { kind: "image" as const, src: logoNdeya, alt: "Logo Ndeya Traiteur" },
+    description:
+      "Identité chaleureuse pour un service traiteur, qui inspire confiance et gourmandise.",
+    demo: false,
+    details: ["Logo de marque", "Univers culinaire", "Déclinaison supports de communication"],
+    media: [{ kind: "image" as const, src: logoNdeya, alt: "Logo Ndeya Traiteur" }],
+  },
+  {
+    id: "identite-edu-school",
+    title: "Edu School",
+    category: "Logos et branding",
+    image: logoEdu,
+    cover: { kind: "image" as const, src: logoEdu, alt: "Logo Edu School" },
+    description: "Logo éducatif clair et rassurant, pensé pour une structure scolaire.",
+    demo: false,
+    details: [
+      "Logo institutionnel",
+      "Ton pédagogique et fiable",
+      "Utilisable sur documents et signalétique",
+    ],
+    media: [{ kind: "image" as const, src: logoEdu, alt: "Logo Edu School" }],
+  },
+  {
+    id: "affiches-ouli-pizza",
+    featured: true,
+    title: "Campagne visuelle Ouli Pizza",
     category: "Affiches et graphisme",
-    image: branding.url,
-    description: "Un concept graphique pour des supports événementiels harmonieux et percutants.",
-    demo: true,
-    details: ["Direction graphique", "Composition d'affiche", "Déclinaisons événementielles"],
-  },
-  {
-    id: "presence-locale",
-    title: "Votre commerce en ligne",
-    category: "Sites web",
-    image: studio.url,
+    image: afficheOuli1,
+    cover: { kind: "image" as const, src: afficheOuli1, alt: "Affiche Ouli Pizza" },
     description:
-      "Un concept de site vitrine pour aider une petite entreprise à présenter son activité avec confiance.",
-    demo: true,
+      "Série d'affiches promotionnelles pour mettre en appétit et faire connaître l'offre.",
+    demo: false,
     details: [
-      "Présentation claire de l'activité",
-      "Design mobile et ordinateur",
-      "Bouton de contact et demande de devis",
+      "Direction artistique food",
+      "Série de visuels cohérents",
+      "Formats prêts pour les réseaux sociaux",
+    ],
+    media: [
+      { kind: "image" as const, src: afficheOuli1, alt: "Affiche Ouli Pizza 1" },
+      { kind: "image" as const, src: afficheOuli2, alt: "Affiche Ouli Pizza 2" },
+      { kind: "image" as const, src: afficheOuli3, alt: "Affiche Ouli Pizza 3" },
+      { kind: "image" as const, src: afficheOuli4, alt: "Affiche Ouli Pizza 4" },
     ],
   },
   {
-    id: "boutique-elegance",
-    title: "Boutique Élégance",
-    category: "E-commerce",
-    image: studio.url,
+    id: "cartes-de-visite",
+    title: "Cartes de visite",
+    category: "Supports imprimés",
+    image: carteVisite2Recto,
+    cover: { kind: "image" as const, src: carteVisite2Recto, alt: "Carte de visite (recto)" },
     description:
-      "Un concept de boutique en ligne pour présenter des produits, recevoir des commandes et vendre plus facilement.",
-    demo: true,
+      "Cartes de visite professionnelles, recto-verso, pour laisser une impression nette et mémorable.",
+    demo: false,
     details: [
-      "Catalogue produits et fiches détaillées",
-      "Panier et gestion des commandes",
-      "Commande via WhatsApp et paiement selon le besoin",
+      "Design recto / verso",
+      "Hiérarchie claire des informations",
+      "Prêtes pour l'impression",
+    ],
+    media: [
+      { kind: "image" as const, src: carteVisite2Recto, alt: "Carte de visite — recto" },
+      { kind: "image" as const, src: carteVisite2Verso, alt: "Carte de visite — verso" },
+      { kind: "image" as const, src: carteVisite, alt: "Carte de visite — autre version" },
+    ],
+  },
+  {
+    id: "carnet-scolaire",
+    title: "Carnet scolaire",
+    category: "Édition & documents",
+    image: logoEdu,
+    cover: { kind: "video" as const, src: carnetScolaire, alt: "Aperçu du carnet scolaire" },
+    description:
+      "Mise en page d'un carnet scolaire pratique et lisible, pensé pour le quotidien des élèves.",
+    demo: false,
+    details: [
+      "Mise en page structurée",
+      "Présentation vidéo du rendu",
+      "Document prêt à l'impression",
+    ],
+    media: [{ kind: "video" as const, src: carnetScolaire, alt: "Aperçu du carnet scolaire" }],
+  },
+  {
+    id: "presentation-maison-mere-menage",
+    featured: true,
+    title: "Présentation Maison Mère Ménage",
+    category: "Édition & documents",
+    image: studio.url,
+    cover: {
+      kind: "video" as const,
+      src: maisonMereMenage,
+      alt: "Présentation Maison Mère Ménage",
+    },
+    description:
+      "Support de présentation vidéo pour valoriser une activité de services avec clarté.",
+    demo: false,
+    details: ["Présentation de l'activité", "Message clair et professionnel", "Format partageable"],
+    media: [
+      { kind: "video" as const, src: maisonMereMenage, alt: "Présentation Maison Mère Ménage" },
     ],
   },
 ];

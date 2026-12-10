@@ -16,7 +16,9 @@ export const Route = createFileRoute("/realisations")({
 
 function Realisations() {
   const [category, setCategory] = useState("Tout voir");
-  const filtered = projects.filter((p) => category === "Tout voir" || p.category === category);
+  const filtered = projects
+    .filter((p) => category === "Tout voir" || p.category === category)
+    .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
   return (
     <>
       <PageIntro
@@ -38,7 +40,9 @@ function Realisations() {
             </Button>
           ))}
         </div>
-        <p className="gallery-note">Concepts de démonstration — visuels d'inspiration, non présentés comme des projets clients.</p>
+        <p className="gallery-note">
+          Une sélection de réalisations réelles et de concepts du studio.
+        </p>
         <div className="projects-grid">
           {filtered.map((p) => (
             <ProjectCard key={p.id} project={p} showDescription />
