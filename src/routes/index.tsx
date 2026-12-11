@@ -50,8 +50,8 @@ function Index() {
             <em>One vision.</em>
           </h2>
           <p>
-            Du design graphique aux expériences digitales,
-            <br className="desktop-break" /> nous donnons vie aux idées qui vous ressemblent.
+            Vous avez une idée, même la plus folle ?
+            <br className="desktop-break" /> Racontez-la-nous. Nous la rendons numérique.
           </p>
           <div className="hero-actions">
             <Button asChild size="lg">
@@ -70,7 +70,7 @@ function Index() {
           </div>
         </div>
         <div className="hero-bottom">
-          <span>DES IDENTITÉS QUI MARQUENT. DES EXPÉRIENCES QUI RESTENT.</span>
+          <span>VOUS L'IMAGINEZ, MÊME L'IMPENSABLE. NOUS LE RENDONS NUMÉRIQUE.</span>
           <a href="#creations" aria-label="Découvrir nos créations">
             <ArrowDown size={18} />
           </a>
@@ -89,6 +89,17 @@ function Index() {
         <Sparkles aria-hidden="true" />
         <span>ALBUMS &amp; SOUVENIRS</span>
       </div>
+
+      <section className="manifesto-band reveal">
+        <div className="container manifesto-inner">
+          <span className="eyebrow">NOTRE PROMESSE</span>
+          <p className="manifesto-text">
+            Vous nous confiez votre idée, <em>même la plus folle.</em>
+            <br />
+            Nous la rendons numérique.
+          </p>
+        </div>
+      </section>
 
       <section id="creations" className="container section reveal">
         <div className="section-heading">

@@ -37,8 +37,8 @@ function Contact() {
       <PageIntro
         eyebrow="FAISONS CONNAISSANCE"
         title="Une idée en tête ?"
-        accent="Parlons-en."
-        description="Une marque à révéler, un commerce à digitaliser, un événement à célébrer. Racontez-nous votre projet, nous vous répondrons avec une proposition adaptée."
+        accent="Même la plus folle."
+        description="Une marque à révéler, un commerce à digitaliser, un événement à célébrer — ou une idée qui n'existe encore nulle part. Racontez-la-nous, nous la rendons numérique."
       />
       <section className="container contact-layout reveal">
         <aside>

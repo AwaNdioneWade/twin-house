@@ -20,7 +20,7 @@ function About() {
         eyebrow="LE STUDIO"
         title="Deux regards."
         accent="Une vision commune."
-        description="TWIN HOUSE est un studio créatif et digital basé au Sénégal. Nous accompagnons les particuliers, les futurs mariés, les entrepreneurs et les petits commerçants dans leurs projets visuels et numériques."
+        description="TWIN HOUSE est un studio créatif et digital basé au Sénégal. Vous avez une idée, aussi folle qu'elle soit ? Dites-la-nous : nous la rendons numérique. Nous accompagnons particuliers, futurs mariés, entrepreneurs et commerçants."
       />
       <section className="container about-layout reveal">
         <div className="about-mark" aria-hidden="true">
