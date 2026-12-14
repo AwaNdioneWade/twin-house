@@ -25,7 +25,7 @@ function Realisations() {
         eyebrow="NOTRE UNIVERS CRÉATIF"
         title="Des idées qui prennent"
         accent="forme."
-        description="Une sélection de concepts pour explorer notre univers. Chaque création présentée ici est un concept de démonstration, clairement identifié, et non une commande client réalisée."
+        description="Découvrez nos réalisations et nos concepts : chaque projet indique clairement s'il s'agit d'une réalisation ou d'un concept de démonstration."
       />
       <section className="container gallery-section reveal">
         <div className="gallery-filters" aria-label="Filtrer les réalisations">
@@ -40,9 +40,14 @@ function Realisations() {
             </Button>
           ))}
         </div>
-        <p className="gallery-note">
-          Une sélection de réalisations réelles et de concepts du studio.
-        </p>
+        <div className="gallery-legend">
+          <span>
+            <i className="legend-dot real" /> Réalisation / projet
+          </span>
+          <span>
+            <i className="legend-dot demo" /> Concept de démonstration (exemple visuel)
+          </span>
+        </div>
         <div className="projects-grid">
           {filtered.map((p) => (
             <ProjectCard key={p.id} project={p} showDescription />

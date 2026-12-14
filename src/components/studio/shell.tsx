@@ -16,18 +16,7 @@ export function Header() {
   return (
     <header className="site-header">
       <Link to="/" className="brand" aria-label="TWIN HOUSE — Accueil">
-        <img
-          src="/logo.png"
-          alt="Logo TWIN HOUSE"
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = "/favicon.png";
-          }}
-        />
-        <span>
-          <strong>TWIN HOUSE</strong>
-          <small>CREATIVE &amp; DIGITAL STUDIO</small>
-        </span>
+        <img src="/logo.png" alt="TWIN HOUSE — Creative & Digital Studio" />
       </Link>
       <nav className="desktop-nav" aria-label="Navigation principale">
         {links.map((l) => (

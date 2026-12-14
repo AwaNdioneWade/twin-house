@@ -120,9 +120,16 @@ function Index() {
           </div>
         </div>
         <div className="projects-grid home-projects">
-          {[...projects]
-            .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
-            .slice(0, 6)
+          {[
+            "invitation-mariage-video",
+            "album-mariage-demo",
+            "identite-ndeya-traiteur",
+            "affiches-ouli-pizza",
+            "maison-mere-menage-site",
+            "boutique-mode",
+          ]
+            .map((id) => projects.find((p) => p.id === id))
+            .filter((p): p is (typeof projects)[number] => Boolean(p))
             .map((p) => (
               <ProjectCard key={p.id} project={p} showDescription />
             ))}
@@ -196,8 +203,8 @@ function Index() {
             </h2>
             <p>
               Vous avez une boutique, un commerce ou une petite entreprise ? Nous vous aidons à
-              développer votre présence digitale grâce à des solutions adaptées à votre activité et à
-              votre budget. Du logo à la boutique en ligne, TWIN HOUSE vous accompagne pour faire
+              développer votre présence digitale grâce à des solutions adaptées à votre activité et
+              à votre budget. Du logo à la boutique en ligne, TWIN HOUSE vous accompagne pour faire
               grandir votre marque.
             </p>
             <div className="merchant-solutions">
@@ -223,11 +230,32 @@ function Index() {
                 </div>
               </div>
             </div>
-            <Button asChild size="lg">
-              <Link to="/contact" search={{ service: "Business Starter" }}>
-                Digitalisons votre commerce <ArrowUpRight />
-              </Link>
-            </Button>
+            <div className="hero-actions">
+              <Button asChild size="lg">
+                <Link to="/contact" search={{ service: "Digitalisation de mon commerce" }}>
+                  Digitalisons votre commerce <ArrowUpRight />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/realisations">
+                  Voir des exemples <ArrowUpRight />
+                </Link>
+              </Button>
+            </div>
+            <div className="commerce-examples">
+              <span className="eyebrow">EXEMPLES DE BOUTIQUES (CONCEPTS)</span>
+              <div className="commerce-tags">
+                <Link to="/realisations/$projet" params={{ projet: "boutique-mode" }}>
+                  Vêtements
+                </Link>
+                <Link to="/realisations/$projet" params={{ projet: "boutique-cosmetiques" }}>
+                  Cosmétiques
+                </Link>
+                <Link to="/realisations/$projet" params={{ projet: "boutique-alimentaire" }}>
+                  Alimentaire
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -246,27 +274,53 @@ function Index() {
         </div>
         <div className="showcase-grid">
           {[
-            { s: services[0], note: "Maquette mobile — concept de démonstration", cta: "Créer mon invitation" },
-            { s: services[1], note: "Aperçu d'album — concept de démonstration", cta: "Créer mon album" },
-            { s: services[2], note: "Identité sur supports — concept de démonstration", cta: "Concevoir mon logo" },
-            { s: services[3], note: "Affiche en situation — concept de démonstration", cta: "Créer mon affiche" },
-            { s: services[4], note: "Aperçu web — concept de démonstration", cta: "Créer ma boutique en ligne" },
-          ].flatMap(({ s, note, cta }) => s ? [{ s, note, cta }] : []).map(({ s, note, cta }) => (
-            <article key={s.slug} className="showcase-card">
-              <Link to="/services/$service" params={{ service: s.slug }} className="showcase-media">
-                <img src={s.image} alt={`${s.title} — ${note}`} loading="lazy" />
-                <span className="demo-label">{note}</span>
-              </Link>
-              <div className="showcase-body">
-                <span className="eyebrow">{s.title}</span>
-                <h3>{s.subtitle}</h3>
-                <p>{s.description}</p>
-                <Link className="showcase-cta" to="/contact" search={{ service: s.title }}>
-                  {cta} <ArrowUpRight size={16} />
+            {
+              s: services[0],
+              note: "Maquette mobile — concept de démonstration",
+              cta: "Créer mon invitation",
+            },
+            {
+              s: services[1],
+              note: "Aperçu d'album — concept de démonstration",
+              cta: "Créer mon album",
+            },
+            {
+              s: services[2],
+              note: "Identité sur supports — concept de démonstration",
+              cta: "Concevoir mon logo",
+            },
+            {
+              s: services[3],
+              note: "Affiche en situation — concept de démonstration",
+              cta: "Créer mon affiche",
+            },
+            {
+              s: services[4],
+              note: "Aperçu web — concept de démonstration",
+              cta: "Créer ma boutique en ligne",
+            },
+          ]
+            .flatMap(({ s, note, cta }) => (s ? [{ s, note, cta }] : []))
+            .map(({ s, note, cta }) => (
+              <article key={s.slug} className="showcase-card">
+                <Link
+                  to="/services/$service"
+                  params={{ service: s.slug }}
+                  className="showcase-media"
+                >
+                  <img src={s.image} alt={`${s.title} — ${note}`} loading="lazy" />
+                  <span className="demo-label">{note}</span>
                 </Link>
-              </div>
-            </article>
-          ))}
+                <div className="showcase-body">
+                  <span className="eyebrow">{s.title}</span>
+                  <h3>{s.subtitle}</h3>
+                  <p>{s.description}</p>
+                  <Link className="showcase-cta" to="/contact" search={{ service: s.title }}>
+                    {cta} <ArrowUpRight size={16} />
+                  </Link>
+                </div>
+              </article>
+            ))}
         </div>
       </section>
 

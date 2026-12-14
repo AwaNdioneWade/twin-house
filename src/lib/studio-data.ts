@@ -211,13 +211,76 @@ export const services = [
 export const categories = [
   "Tout voir",
   "Invitations numériques",
+  "Albums numériques",
   "Logos et branding",
   "Affiches et graphisme",
+  "Sites vitrines",
+  "Boutiques e-commerce",
   "Supports imprimés",
   "Édition & documents",
 ];
 
 export const projects = [
+  {
+    id: "hello-center",
+    title: "Hello Center",
+    category: "Sites vitrines",
+    image: studio.url,
+    cover: { kind: "image" as const, src: studio.url, alt: "Hello Center — projet web TWIN HOUSE" },
+    description:
+      "Fiche projet web (emplacement) : présence en ligne claire pour présenter l'activité et faciliter la prise de contact. Captures et détails à compléter.",
+    demo: false,
+    placeholder: true,
+    featured: true,
+    objectives: ["Présenter l'activité en ligne", "Faciliter la prise de contact"],
+    details: [
+      "Site vitrine orienté présentation de l'activité",
+      "Parcours clair vers la prise de contact",
+      "Mise en page responsive (mobile et ordinateur)",
+    ],
+    media: [{ kind: "image" as const, src: studio.url, alt: "Aperçu Hello Center (à remplacer)" }],
+    note: "Emplacement prévu — ajouter les captures d'écran réelles et les fonctionnalités finalisées.",
+  },
+  {
+    id: "maison-mere-menage-site",
+    title: "Maison Mère Ménage",
+    category: "Sites vitrines",
+    image: studio.url,
+    cover: { kind: "image" as const, src: studio.url, alt: "Maison Mère Ménage — emplacement projet web" },
+    description:
+      "Fiche projet web (emplacement) : présentation du service, objectifs et captures d'écran à compléter.",
+    demo: false,
+    placeholder: true,
+    featured: true,
+    objectives: ["Présenter le service de ménage", "Faciliter les demandes de contact/devis"],
+    details: [
+      "Structure de site vitrine (services, présentation, contact)",
+      "Appel à l'action clair pour demander un devis",
+      "Affichage responsive mobile et ordinateur",
+    ],
+    media: [{ kind: "image" as const, src: studio.url, alt: "Aperçu Maison Mère Ménage (à remplacer)" }],
+    note: "Emplacement prévu — ajouter les captures d'écran réelles et les fonctionnalités finalisées.",
+  },
+  {
+    id: "projet-ecommerce",
+    title: "Projet e-commerce",
+    category: "Boutiques e-commerce",
+    image: studio.url,
+    cover: { kind: "image" as const, src: studio.url, alt: "Projet e-commerce — TWIN HOUSE" },
+    description:
+      "Fiche projet e-commerce (emplacement) : mise en avant des produits et parcours simple pour commander en ligne. Captures et détails à compléter.",
+    demo: false,
+    placeholder: true,
+    featured: true,
+    objectives: ["Vendre les produits en ligne", "Simplifier la commande pour les clients"],
+    details: [
+      "Catalogue produits avec visuels et descriptions",
+      "Parcours de commande simplifié",
+      "Contact / commande via WhatsApp selon le besoin",
+    ],
+    media: [{ kind: "image" as const, src: studio.url, alt: "Aperçu projet e-commerce (à remplacer)" }],
+    note: "Emplacement prévu — ajouter les captures d'écran réelles et les fonctionnalités finalisées.",
+  },
   {
     id: "invitation-mariage-video",
     featured: true,
@@ -232,6 +295,8 @@ export const projects = [
     description:
       "Invitation de mariage numérique en vidéo, pensée pour annoncer le jour J avec élégance et émotion.",
     demo: false,
+    mockup: "phone" as const,
+    objectives: ["Annoncer le mariage avec émotion", "Offrir un format élégant et facile à partager"],
     details: [
       "Invitation vidéo personnalisée (2 parties)",
       "Direction artistique et mise en scène du message",
@@ -290,6 +355,8 @@ export const projects = [
     description:
       "Une attention vidéo personnalisée pour souhaiter un joyeux anniversaire de façon mémorable.",
     demo: false,
+    mockup: "phone" as const,
+    objectives: ["Créer une surprise personnalisée", "Offrir un souvenir numérique partageable"],
     details: [
       "Montage vidéo personnalisé",
       "Message émotionnel sur-mesure",
@@ -298,6 +365,21 @@ export const projects = [
     media: [
       { kind: "video" as const, src: cadeauAnniv, alt: "Cadeau numérique joyeux anniversaire" },
     ],
+  },
+  {
+    id: "album-mariage-demo",
+    title: "Album de mariage (concept)",
+    category: "Albums numériques",
+    image: wedding.url,
+    cover: { kind: "image" as const, src: wedding.url, alt: "Concept d'album de mariage numérique" },
+    description:
+      "Concept de démonstration : un album numérique élégant pour revivre et partager les souvenirs de mariage.",
+    demo: true,
+    mockup: "phone" as const,
+    objectives: ["Raconter l'histoire du mariage", "Partager les souvenirs facilement"],
+    details: ["Galerie photo soignée", "Navigation mobile immersive", "Partage privé avec les proches"],
+    media: [{ kind: "image" as const, src: wedding.url, alt: "Concept d'album de mariage numérique" }],
+    note: "Concept de démonstration — exemple visuel, non présenté comme un projet client.",
   },
   {
     id: "identite-ouli-pizza",
@@ -463,7 +545,6 @@ export const projects = [
   },
   {
     id: "presentation-maison-mere-menage",
-    featured: true,
     title: "Présentation Maison Mère Ménage",
     category: "Édition & documents",
     image: studio.url,
@@ -475,10 +556,59 @@ export const projects = [
     description:
       "Support de présentation vidéo pour valoriser une activité de services avec clarté.",
     demo: false,
+    featured: true,
     details: ["Présentation de l'activité", "Message clair et professionnel", "Format partageable"],
     media: [
       { kind: "video" as const, src: maisonMereMenage, alt: "Présentation Maison Mère Ménage" },
     ],
+  },
+  {
+    id: "site-vitrine-restaurant",
+    title: "Restaurant — site vitrine",
+    category: "Sites vitrines",
+    image: studio.url,
+    cover: { kind: "image" as const, src: studio.url, alt: "Concept site vitrine restaurant" },
+    description:
+      "Concept de site vitrine pour un restaurant : menu, photos, infos pratiques et contact rapide.",
+    demo: true,
+    details: ["Présentation du lieu et du menu", "Appel à l'action WhatsApp / réservation", "Adapté mobile"],
+    media: [{ kind: "image" as const, src: studio.url, alt: "Concept site vitrine restaurant" }],
+  },
+  {
+    id: "boutique-mode",
+    title: "Boutique mode",
+    category: "Boutiques e-commerce",
+    image: studio.url,
+    cover: { kind: "image" as const, src: studio.url, alt: "Concept boutique e-commerce mode" },
+    description:
+      "Concept de boutique en ligne pour vêtements : collections, fiches produits et commande simple.",
+    demo: true,
+    details: ["Catalogue vêtements & tailles", "Panier et gestion des commandes", "Commande via WhatsApp"],
+    media: [{ kind: "image" as const, src: studio.url, alt: "Concept boutique mode" }],
+  },
+  {
+    id: "boutique-cosmetiques",
+    title: "Cosmétiques & beauté",
+    category: "Boutiques e-commerce",
+    image: studio.url,
+    cover: { kind: "image" as const, src: studio.url, alt: "Concept boutique e-commerce cosmétiques" },
+    description:
+      "Concept de boutique en ligne pour cosmétiques : mise en valeur des produits et achat rassurant.",
+    demo: true,
+    details: ["Fiches produits avec photos", "Prix et disponibilités", "Contact / commande WhatsApp"],
+    media: [{ kind: "image" as const, src: studio.url, alt: "Concept boutique cosmétiques" }],
+  },
+  {
+    id: "boutique-alimentaire",
+    title: "Commerce alimentaire",
+    category: "Boutiques e-commerce",
+    image: studio.url,
+    cover: { kind: "image" as const, src: studio.url, alt: "Concept boutique e-commerce alimentaire" },
+    description:
+      "Concept de boutique en ligne pour produits alimentaires : catalogue clair et commandes faciles.",
+    demo: true,
+    details: ["Catalogue produits alimentaires", "Prix et disponibilités", "Commande rapide via WhatsApp"],
+    media: [{ kind: "image" as const, src: studio.url, alt: "Concept boutique alimentaire" }],
   },
 ];
 

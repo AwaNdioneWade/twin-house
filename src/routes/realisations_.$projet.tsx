@@ -43,7 +43,12 @@ function MediaItem({ media }: { media: ProjectMedia }) {
 }
 
 function Project() {
-  const p = Route.useLoaderData();
+  const p = Route.useLoaderData() as (typeof import("@/lib/studio-data").projects)[number] & {
+    note?: string;
+    objectives?: string[];
+    mockup?: "phone";
+    placeholder?: boolean;
+  };
   return (
     <>
       <PageIntro
@@ -53,18 +58,26 @@ function Project() {
         description={p.description}
       />
       <section className="container case-study reveal">
-        <div className="detail-media">
-          {p.cover?.kind === "video" ? (
-            <video src={p.cover.src} controls playsInline preload="metadata" />
-          ) : p.cover?.kind === "pdf" ? (
-            <a className="media-pdf-hero" href={p.cover.src} target="_blank" rel="noreferrer">
-              <FileText size={40} />
-              <span>{p.cover.label ?? "Ouvrir le document (PDF)"}</span>
-            </a>
-          ) : (
-            <img src={p.cover?.kind === "image" ? p.cover.src : p.image} alt={p.title} />
-          )}
-          {p.demo && <span className="demo-label">CONCEPT DE DÉMONSTRATION</span>}
+        <div className={"detail-media" + (p.mockup === "phone" ? " phone-mockup" : "")}>
+          <div className={p.mockup === "phone" ? "phone-frame" : "media-frame-main"}>
+            {p.cover?.kind === "video" ? (
+              <video src={p.cover.src} controls playsInline preload="metadata" />
+            ) : p.cover?.kind === "pdf" ? (
+              <a className="media-pdf-hero" href={p.cover.src} target="_blank" rel="noreferrer">
+                <FileText size={40} />
+                <span>{p.cover.label ?? "Ouvrir le document (PDF)"}</span>
+              </a>
+            ) : (
+              <img src={p.cover?.kind === "image" ? p.cover.src : p.image} alt={p.title} />
+            )}
+          </div>
+          <span className={p.demo ? "demo-label" : "demo-label real-label"}>
+            {p.demo
+              ? "CONCEPT DE DÉMONSTRATION"
+              : p.placeholder
+                ? "PROJET (EMPLACEMENT)"
+                : "RÉALISATION"}
+          </span>
         </div>
         <div className="case-copy">
           <div>
@@ -76,17 +89,34 @@ function Project() {
             </h2>
             <p>
               {p.demo
-                ? "Cette création de démonstration explore une direction visuelle et les supports qui pourraient l'accompagner. Elle est présentée comme un concept d'inspiration."
-                : "Une réalisation TWIN HOUSE, conçue sur mesure pour répondre à un besoin réel avec une identité soignée et cohérente."}
+                ? "Ce concept de démonstration illustre une direction visuelle possible. Il est présenté comme exemple d'inspiration, pas comme une réalisation client."
+                : p.placeholder
+                  ? "Fiche projet en emplacement : ajoutez ici les captures d'écran réelles, les objectifs validés et les fonctionnalités finalisées. Aucune fausse référence client n'est affichée."
+                  : "Projet TWIN HOUSE présenté avec transparence. Les objectifs et fonctionnalités indiqués correspondent au travail réalisé."}
             </p>
+            {p.note && <p className="project-note">{p.note}</p>}
           </div>
           <div>
-            <span className="eyebrow">{p.demo ? "LES PISTES CRÉATIVES" : "CE QUI A ÉTÉ RÉALISÉ"}</span>
-            <ul className="detail-list">
-              {p.details.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
+            {p.objectives && p.objectives.length > 0 && (
+              <div className="project-block">
+                <span className="eyebrow">OBJECTIFS</span>
+                <ul className="detail-list">
+                  {p.objectives.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="project-block">
+              <span className="eyebrow">
+                {p.demo ? "CE QUE CE CONCEPT INCLUT" : "FONCTIONNALITÉS / LIVRABLES"}
+              </span>
+              <ul className="detail-list">
+                {p.details.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            </div>
             <Button asChild>
               <Link to="/contact" search={{ service: p.category }}>
                 Créer un projet similaire <ArrowUpRight />

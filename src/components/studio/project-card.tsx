@@ -40,7 +40,13 @@ export function ProjectCard({
     <Link to="/realisations/$projet" params={{ projet: project.id }} className="project-card">
       <div className="project-image">
         <Cover project={project} />
-        {project.demo && <span className="demo-label">CONCEPT DE DÉMONSTRATION</span>}
+        <span className={project.demo ? "demo-label" : "demo-label real-label"}>
+          {project.demo
+            ? "CONCEPT DE DÉMONSTRATION"
+            : (project as any).placeholder
+              ? "PROJET (EMPLACEMENT)"
+              : "RÉALISATION"}
+        </span>
         <span className="project-arrow" aria-hidden="true">
           <ArrowUpRight />
         </span>
